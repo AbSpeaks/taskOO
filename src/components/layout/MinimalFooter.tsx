@@ -11,7 +11,10 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ onOpenLegal }) => 
   const { t } = useTranslation();
 
   return (
-    <footer className="border-t border-taskoo-border bg-taskoo-surface py-12">
+    <footer
+      style={{ paddingBottom: 'calc(3rem + env(safe-area-inset-bottom))' }}
+      className="border-t border-taskoo-border bg-taskoo-surface pt-12"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">

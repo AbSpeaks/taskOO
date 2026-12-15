@@ -25,7 +25,7 @@ export const HeroExperience: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-taskoo-navy sm:text-5xl lg:text-[3.45rem] lg:leading-[1.09]">
+            <h1 className="mt-6 font-display text-[2rem] font-extrabold leading-[1.12] tracking-tight text-taskoo-navy sm:text-5xl lg:text-[3.45rem] lg:leading-[1.09]">
               <span className="block">{t('hero.headlineLine1')}</span>
               <span className="mt-1 block text-taskoo-blue">{t('hero.headlineLine2')}</span>
             </h1>
@@ -89,10 +89,10 @@ export const HeroExperience: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/95 px-3 py-1.5 shadow-card backdrop-blur-sm"
+                className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white/95 px-2.5 py-1 shadow-card backdrop-blur-sm sm:left-5 sm:top-5 sm:gap-2 sm:px-3 sm:py-1.5"
               >
                 <span className="h-2 w-2 rounded-full bg-taskoo-blue" />
-                <span className="font-mono text-[11px] font-bold text-taskoo-navy">
+                <span className="font-mono text-[10px] font-bold text-taskoo-navy sm:text-[11px]">
                   {t('hero.nodes.consumer')}
                 </span>
               </motion.div>
@@ -100,18 +100,18 @@ export const HeroExperience: React.FC = () => {
               <motion.div
                 animate={{ y: [0, 5, 0] }}
                 transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/95 px-3 py-1.5 shadow-card backdrop-blur-sm"
+                className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white/95 px-2.5 py-1 shadow-card backdrop-blur-sm sm:right-5 sm:top-5 sm:gap-2 sm:px-3 sm:py-1.5"
               >
                 <span className="h-2 w-2 rounded-full bg-taskoo-orange" />
-                <span className="font-mono text-[11px] font-bold text-taskoo-navy">
+                <span className="font-mono text-[10px] font-bold text-taskoo-navy sm:text-[11px]">
                   {t('hero.nodes.supplier')}
                 </span>
               </motion.div>
 
-              <div className="mt-3 flex items-center justify-between rounded-2xl bg-taskoo-navy px-4 py-2.5 text-white">
-                <div className="flex items-center gap-2.5">
-                  <TaskooIcon className="h-7 w-auto rounded bg-white/95 px-1.5 py-0.5" />
-                  <span className="text-xs font-semibold text-slate-100">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-taskoo-navy px-3.5 py-2.5 text-white sm:px-4">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <TaskooIcon className="h-6 w-auto shrink-0 rounded bg-white/95 px-1.5 py-0.5 sm:h-7" />
+                  <span className="truncate text-[11px] font-semibold text-slate-100 sm:text-xs">
                     {t('hero.nodes.consumer')} → {t('hero.nodes.worker')} → {t('hero.nodes.supplier')}
                   </span>
                 </div>

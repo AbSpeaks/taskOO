@@ -30,6 +30,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
       className={`sticky top-0 z-40 w-full transition-all duration-200 ${
         scrolled
           ? 'border-b border-taskoo-border/80 bg-white/95 backdrop-blur-md shadow-sm'
@@ -102,7 +103,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-taskoo-border p-1.5 text-taskoo-navy lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-taskoo-border text-taskoo-navy lg:hidden"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
           >

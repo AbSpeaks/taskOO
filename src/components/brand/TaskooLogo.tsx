@@ -100,11 +100,11 @@ export const TaskooLogo: React.FC<TaskooLogoProps> = ({
   const subColor = variant === 'dark' ? 'text-slate-300' : 'text-taskoo-muted';
 
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      <TaskooIcon className="h-8 w-auto shrink-0" />
+    <div className={`inline-flex items-center gap-2 sm:gap-2.5 ${className}`}>
+      <TaskooIcon className="h-7 w-auto shrink-0 sm:h-8" />
       <div className="flex flex-col leading-none">
         <span
-          className={`inline-flex items-baseline font-display text-[1.4rem] font-extrabold tracking-tight ${textColor}`}
+          className={`inline-flex items-baseline font-display text-[1.22rem] font-extrabold tracking-tight sm:text-[1.4rem] ${textColor}`}
         >
           <span>Task</span>
           <InfinityOO variant={variant} />

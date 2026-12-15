@@ -75,18 +75,18 @@ const StakeholderStoryBlock: React.FC<ExperienceBlockProps> = ({
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Narrative & 5-Step Interactive Controller */}
           <div className={`min-w-0 lg:col-span-5 ${reversed ? 'lg:order-2' : ''}`}>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <span
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider ${meta.badgeClass}`}
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider sm:text-xs ${meta.badgeClass}`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-3.5 w-3.5 shrink-0" />
                 {sectionNum} • {t(`ecosystem.tabs.${tab}.label`)}
               </span>
 
               <button
                 type="button"
                 onClick={() => setAutoPlay((p) => !p)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-taskoo-border bg-white px-3 py-1 text-[11px] font-semibold text-taskoo-navy shadow-sm hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-taskoo-border bg-white px-3 py-1.5 text-[11px] font-semibold text-taskoo-navy shadow-sm hover:bg-slate-50"
               >
                 {autoPlay ? (
                   <Pause className="h-3 w-3 text-taskoo-orange" />

@@ -59,7 +59,7 @@ export const InterestModal: React.FC<InterestModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md rounded-2xl border border-taskoo-border bg-white p-6 shadow-elevated sm:p-7"
+        className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-taskoo-border bg-white p-5 shadow-elevated sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -114,7 +114,7 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-taskoo-border px-3.5 py-2.5 text-sm text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20"
+                  className="mt-1 w-full rounded-xl border border-taskoo-border px-3.5 py-2.5 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20 sm:text-sm"
                 />
               </div>
 
@@ -125,11 +125,12 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                   </label>
                   <input
                     type="tel"
+                    inputMode="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXX XXXXX"
-                    className="mt-1 w-full rounded-xl border border-taskoo-border px-3.5 py-2.5 text-sm text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20"
+                    className="mt-1 w-full rounded-xl border border-taskoo-border px-3.5 py-2.5 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20 sm:text-sm"
                   />
                 </div>
                 <div>
@@ -137,11 +138,11 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                     {t('modal.areaLabel')}
                   </label>
                   <div className="relative mt-1">
-                    <MapPin className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-taskoo-orange" />
+                    <MapPin className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-taskoo-orange sm:top-3" />
                     <select
                       value={area}
                       onChange={(e) => setArea(e.target.value)}
-                      className="w-full rounded-xl border border-taskoo-border bg-white py-2.5 pl-9 pr-3 text-sm text-taskoo-ink focus:border-taskoo-blue focus:outline-none"
+                      className="w-full rounded-xl border border-taskoo-border bg-white py-2.5 pl-9 pr-3 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none sm:text-sm"
                     >
                       {areas.map((a) => (
                         <option key={a} value={a}>
@@ -160,7 +161,7 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-taskoo-border bg-white px-3.5 py-2.5 text-sm text-taskoo-ink focus:border-taskoo-blue focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-taskoo-border bg-white px-3.5 py-2.5 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none sm:text-sm"
                 >
                   {categories.map((c) => (
                     <option key={c} value={c}>

@@ -23,7 +23,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ doc, onClose }) => {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md rounded-2xl border border-taskoo-border bg-white p-6 shadow-elevated sm:p-7"
+        className="relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-taskoo-border bg-white p-5 shadow-elevated sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <button

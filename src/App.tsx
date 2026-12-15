@@ -16,7 +16,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col overflow-x-hidden bg-white text-taskoo-ink">
+      <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-white text-taskoo-ink">
         <Navbar />
 
         <main className="flex-1">

@@ -51,15 +51,15 @@ export const EcosystemStage: React.FC<EcosystemStageProps> = ({ activeTab, step 
         />
 
         {/* Floating Top Pill */}
-        <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-taskoo-border bg-white/95 px-3 py-1 shadow-sm backdrop-blur-sm">
-          <TaskooIcon className="h-5 w-auto" />
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-taskoo-navy">
+        <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-taskoo-border bg-white/95 px-2.5 py-1 shadow-sm backdrop-blur-sm sm:left-4 sm:top-4 sm:gap-2 sm:px-3">
+          <TaskooIcon className="h-4 w-auto sm:h-5" />
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-taskoo-navy sm:text-[11px]">
             {t(`ecosystem.tabs.${activeTab}.short`)} • 0{step + 1} / 05
           </span>
         </div>
 
         <span
-          className={`absolute right-4 top-4 rounded-full px-3 py-1 font-mono text-[11px] font-bold shadow-sm ${
+          className={`absolute right-3 top-3 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold shadow-sm sm:right-4 sm:top-4 sm:px-3 sm:text-[11px] ${
             activeTab === 'consumer'
               ? 'bg-taskoo-blue text-white'
               : activeTab === 'worker'
