@@ -52,7 +52,7 @@ export const EcosystemStage: React.FC<EcosystemStageProps> = ({ activeTab, step 
 
         {/* Floating Top Pill */}
         <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-taskoo-border bg-white/95 px-3 py-1 shadow-sm backdrop-blur-sm">
-          <TaskooIcon className="h-5 w-5 rounded-md" />
+          <TaskooIcon className="h-5 w-auto" />
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-taskoo-navy">
             {t(`ecosystem.tabs.${activeTab}.short`)} • 0{step + 1} / 05
           </span>

@@ -80,17 +80,14 @@ Anchored in the existing `symbol.jpeg` logo colours and refined for crisp UI acc
 
 ---
 
-## 9. Logo Direction & Mobile App Icon Concept
+## 9. Official Symbol & Wordmark System
 
-Inspired directly by [symbol.jpeg](file:///Users/abin/Documents/taskoo/symbol.jpeg) while engineered as clean scalable vector geometry (zero generic construction helmets):
-
-1. **Primary Wordmark (`TASKOO`)**:
-   - Bold geometric sans-serif **`TASK`** in Deep Navy (`#0A1D37`) paired with an **interlocking infinity double-loop `OO`** bridging **Electric Blue (`#0EA5E9`)** into **Vibrant Orange (`#F97316`)**, crowned with three minimal spark rays symbolizing the **three connected stakeholders** (Consumer, Professional, Supplier).
-2. **Standalone App Icon (`TASKOO Mark`)**:
-   - A `#0A1D37` rounded squircle containing the signature **interlocking dual-ring connection emblem** with the blue-to-orange energy arc and subtle triple-spark accent (`src/components/brand/TaskooLogo.tsx` and `/public/favicon.svg`)—instantly recognizable at `16×16` favicon size or on an Android/iOS home screen.
-3. **Logo Usage Rules**:
-   - Always maintain clearspace equal to the height of the `O` loop around the mark.
-   - Use the crisp white/blue/orange wordmark on `#0A1D37` dark surfaces and the Deep Navy/Blue/Orange mark on `#FFFFFF` / `#F8FAFC`.
+1. **Brand Symbol (`/public/taskoo-symbol.png`)**:
+   - Features the **Sky-Blue-to-Electric-Blue C-ribbon** paired with the **Amber-to-Vibrant-Orange closed loop** enclosing a warm orange accent wedge and an Electric-Blue verification checkmark—representing connection, trust, and completed local tasks.
+2. **Wordmark (`Taskoo`)**:
+   - Bold `Plus Jakarta Sans` **`Task`** in Deep Navy (`#0A1D37`) joined with lowercase-height **`oo`** forming a compact infinity loop (Electric Blue left `o`, Vibrant Orange right `o`) with a subtle animated energy flow strictly across the central joining crossover.
+3. **Favicon & App Icon (`/public/favicon.png`)**:
+   - Centered symbol inside a clean rounded squircle for browser tabs and mobile home screens.
 
 ---
 

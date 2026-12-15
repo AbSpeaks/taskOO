@@ -110,7 +110,7 @@ export const HeroExperience: React.FC = () => {
 
               <div className="mt-3 flex items-center justify-between rounded-2xl bg-taskoo-navy px-4 py-2.5 text-white">
                 <div className="flex items-center gap-2.5">
-                  <TaskooIcon className="h-7 w-7 rounded-lg" />
+                  <TaskooIcon className="h-7 w-auto rounded bg-white/95 px-1.5 py-0.5" />
                   <span className="text-xs font-semibold text-slate-100">
                     {t('hero.nodes.consumer')} → {t('hero.nodes.worker')} → {t('hero.nodes.supplier')}
                   </span>
