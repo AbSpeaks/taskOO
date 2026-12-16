@@ -1,42 +1,45 @@
 import { useState } from 'react';
-import { MotionConfig } from 'framer-motion';
-import { Navbar } from './components/layout/Navbar';
+import { Navbar, PortalRole } from './components/layout/Navbar';
 import { MinimalFooter } from './components/layout/MinimalFooter';
-import { HeroExperience } from './components/sections/HeroExperience';
-import { ServiceOverviewBand } from './components/sections/ServiceOverviewBand';
-import { StakeholderExperiences } from './components/sections/StakeholderExperiences';
-import { VisionExperience } from './components/sections/VisionExperience';
-import { ClosingExperience, ModalRole } from './components/sections/ClosingExperience';
+import { HeroPortal } from './components/sections/HeroPortal';
+import { TradesDirectory } from './components/sections/TradesDirectory';
+import { HowToJoinSection } from './components/sections/HowToJoinSection';
+import { BenefitsAndCoverage } from './components/sections/BenefitsAndCoverage';
 import { InterestModal } from './components/modals/InterestModal';
 import { LegalModal } from './components/modals/LegalModal';
 
 export function App() {
-  const [activeModal, setActiveModal] = useState<ModalRole | null>(null);
+  const [modalState, setModalState] = useState<{
+    role: PortalRole;
+    category?: string;
+  } | null>(null);
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | null>(null);
 
+  const openModal = (role: PortalRole, preselectedCategory?: string) => {
+    setModalState({ role, category: preselectedCategory });
+  };
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-white text-taskoo-ink">
-        <Navbar />
+    <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-white text-taskoo-ink">
+      <Navbar onOpenModal={openModal} />
 
-        <main className="flex-1">
-          <HeroExperience />
-          <ServiceOverviewBand />
-          <StakeholderExperiences onOpenModal={setActiveModal} />
-          <VisionExperience />
-          <ClosingExperience onOpenModal={setActiveModal} />
-        </main>
+      <main className="flex-1">
+        <HeroPortal onOpenModal={openModal} />
+        <TradesDirectory onOpenModal={openModal} />
+        <HowToJoinSection onOpenModal={openModal} />
+        <BenefitsAndCoverage onOpenModal={openModal} />
+      </main>
 
-        <MinimalFooter onOpenLegal={setLegalDoc} />
+      <MinimalFooter onOpenLegal={setLegalDoc} />
 
-        <InterestModal
-          role={activeModal}
-          onClose={() => setActiveModal(null)}
-          onSwitchRole={setActiveModal}
-        />
-        <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
-      </div>
-    </MotionConfig>
+      <InterestModal
+        role={modalState?.role ?? null}
+        preselectedCategory={modalState?.category}
+        onClose={() => setModalState(null)}
+        onSwitchRole={(role) => setModalState({ role })}
+      />
+      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
+    </div>
   );
 }
 

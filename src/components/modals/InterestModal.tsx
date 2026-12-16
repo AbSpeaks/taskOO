@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, CheckCircle2, MapPin } from 'lucide-react';
-import { ModalRole } from '../sections/ClosingExperience';
+import { X, CheckCircle2, MapPin, Phone } from 'lucide-react';
+import { PortalRole } from '../layout/Navbar';
 
 interface InterestModalProps {
-  role: ModalRole | null;
+  role: PortalRole | null;
+  preselectedCategory?: string;
   onClose: () => void;
-  onSwitchRole: (role: ModalRole) => void;
+  onSwitchRole: (role: PortalRole) => void;
 }
 
 export const InterestModal: React.FC<InterestModalProps> = ({
   role,
+  preselectedCategory,
   onClose,
   onSwitchRole,
 }) => {
@@ -28,12 +30,16 @@ export const InterestModal: React.FC<InterestModalProps> = ({
 
   useEffect(() => {
     if (role) {
-      setArea(areas[0] || '');
-      setCategory(categories[0] || '');
+      setArea((prev) => (areas.includes(prev) ? prev : areas[0] || ''));
+      if (preselectedCategory && categories.includes(preselectedCategory)) {
+        setCategory(preselectedCategory);
+      } else {
+        setCategory(categories[0] || '');
+      }
       setSubmitted(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [role, i18n.language]);
+  }, [role, preselectedCategory, i18n.language]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -50,38 +56,44 @@ export const InterestModal: React.FC<InterestModalProps> = ({
     setSubmitted(true);
   };
 
+  const resetForAnother = () => {
+    setName('');
+    setPhone('');
+    setSubmitted(false);
+  };
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-taskoo-navy/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-taskoo-navy/70 p-3 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="bilingual-modal-title"
+      aria-labelledby="portal-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-taskoo-border bg-white p-5 shadow-elevated sm:p-7"
+        className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-xl border border-taskoo-border bg-white p-5 shadow-elevated sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-taskoo-muted hover:bg-taskoo-surface hover:text-taskoo-navy"
+          className="absolute right-3 top-3 rounded-lg p-2 text-taskoo-muted hover:bg-taskoo-surface hover:text-taskoo-navy"
           aria-label="Close"
         >
           <X className="h-5 w-5" />
         </button>
 
         {/* Role Selector Tabs */}
-        <div className="mb-4 flex flex-wrap gap-1.5 pr-8">
-          {(['customer', 'professional', 'supplier'] as ModalRole[]).map((r) => (
+        <div className="mb-4 flex flex-wrap gap-1.5 pr-9">
+          {(['professional', 'customer', 'supplier'] as PortalRole[]).map((r) => (
             <button
               key={r}
               type="button"
               onClick={() => onSwitchRole(r)}
-              className={`rounded-full px-3 py-1 font-mono text-[11px] font-bold transition-colors ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                 role === r
-                  ? 'bg-taskoo-navy text-white'
-                  : 'bg-taskoo-surface text-taskoo-muted hover:text-taskoo-navy'
+                  ? 'border-taskoo-navy bg-taskoo-navy text-white'
+                  : 'border-taskoo-border bg-taskoo-surface text-taskoo-navy hover:bg-slate-100'
               }`}
             >
               {t(`modal.roles.${r}`)}
@@ -91,115 +103,151 @@ export const InterestModal: React.FC<InterestModalProps> = ({
 
         {!submitted ? (
           <>
-            <span className="font-mono text-[11px] font-semibold text-taskoo-blue">
+            <span className="inline-block rounded bg-sky-100 px-2 py-0.5 font-mono text-[11px] font-bold text-taskoo-blue">
               {t('modal.placeholderBadge')}
             </span>
             <h2
-              id="bilingual-modal-title"
-              className="mt-1 font-display text-xl font-bold text-taskoo-navy sm:text-2xl"
+              id="portal-modal-title"
+              className="mt-2 font-display text-xl font-extrabold text-taskoo-navy sm:text-2xl"
             >
               {t(`modal.titles.${role}`)}
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-taskoo-muted sm:text-sm">
+            <p className="mt-1 text-xs leading-relaxed text-taskoo-muted sm:text-sm">
               {t(`modal.subtitles.${role}`)}
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
-              <div>
-                <label className="block text-xs font-semibold text-taskoo-navy">
-                  {role === 'supplier' ? t('modal.supplierNameLabel') : t('modal.nameLabel')}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-taskoo-border px-3.5 py-2.5 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20 sm:text-sm"
-                />
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              {/* Simple 2 inputs: Name + Phone */}
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-taskoo-navy">
-                    {t('modal.phoneLabel')}
+                  <label className="block text-xs font-bold text-taskoo-navy">
+                    {role === 'supplier' ? t('modal.supplierNameLabel') : t('modal.nameLabel')}
                   </label>
                   <input
-                    type="tel"
-                    inputMode="tel"
+                    type="text"
                     required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98XXX XXXXX"
-                    className="mt-1 w-full rounded-xl border border-taskoo-border px-3.5 py-2.5 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20 sm:text-sm"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={
+                      role === 'supplier'
+                        ? t('modal.supplierPlaceholder')
+                        : t('modal.namePlaceholder')
+                    }
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20 sm:text-sm"
                   />
                 </div>
+
                 <div>
-                  <label className="block text-xs font-semibold text-taskoo-navy">
-                    {t('modal.areaLabel')}
+                  <label className="block text-xs font-bold text-taskoo-navy">
+                    {t('modal.phoneLabel')}
                   </label>
-                  <div className="relative mt-1">
-                    <MapPin className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-taskoo-orange sm:top-3" />
-                    <select
-                      value={area}
-                      onChange={(e) => setArea(e.target.value)}
-                      className="w-full rounded-xl border border-taskoo-border bg-white py-2.5 pl-9 pr-3 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none sm:text-sm"
-                    >
-                      {areas.map((a) => (
-                        <option key={a} value={a}>
-                          {a}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="relative mt-1.5">
+                    <Phone className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-taskoo-blue" />
+                    <input
+                      type="tel"
+                      inputMode="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="98XXXXXXXX"
+                      className="w-full rounded-lg border border-slate-300 py-2.5 pl-9 pr-3 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none focus:ring-2 focus:ring-taskoo-blue/20 sm:text-sm"
+                    />
                   </div>
                 </div>
               </div>
 
+              {/* Tap Buttons for Work / Trade (No small dropdown!) */}
               <div>
-                <label className="block text-xs font-semibold text-taskoo-navy">
+                <label className="block text-xs font-bold text-taskoo-navy">
                   {t(`modal.categoryLabel.${role}`)}
                 </label>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-taskoo-border bg-white px-3.5 py-2.5 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none sm:text-sm"
-                >
-                  {categories.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {categories.map((c) => {
+                    const selected = category === c;
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => setCategory(c)}
+                        className={`rounded-lg border px-3 py-2 text-left text-xs font-bold transition-colors ${
+                          selected
+                            ? 'border-taskoo-orange bg-orange-50 text-taskoo-navy ring-1 ring-taskoo-orange'
+                            : 'border-taskoo-border bg-taskoo-surface text-taskoo-muted hover:text-taskoo-navy'
+                        }`}
+                      >
+                        {c}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Tap Chips for Nashik Area */}
+              <div>
+                <label className="flex items-center gap-1.5 text-xs font-bold text-taskoo-navy">
+                  <MapPin className="h-3.5 w-3.5 text-taskoo-orange" />
+                  <span>{t('modal.areaLabel')}</span>
+                </label>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {areas.map((a) => {
+                    const selected = area === a;
+                    return (
+                      <button
+                        key={a}
+                        type="button"
+                        onClick={() => setArea(a)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
+                          selected
+                            ? 'border-taskoo-blue bg-sky-50 text-taskoo-navy ring-1 ring-taskoo-blue'
+                            : 'border-taskoo-border bg-white text-taskoo-muted hover:text-taskoo-navy'
+                        }`}
+                      >
+                        {a}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <button
                 type="submit"
-                className="mt-2 w-full rounded-xl bg-taskoo-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-taskoo-navy-mid"
+                className="w-full rounded-lg bg-taskoo-orange px-5 py-3.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-taskoo-orange-hover"
               >
                 {t('modal.submit')}
               </button>
             </form>
           </>
         ) : (
-          <div className="py-5 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
-              <CheckCircle2 className="h-7 w-7" />
+          <div className="py-6 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+              <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h3 className="mt-4 font-display text-xl font-bold text-taskoo-navy">
+            <h3 className="mt-4 font-display text-xl font-extrabold text-taskoo-navy">
               {t('modal.thankYouTitle', { name })}
             </h3>
-            <p className="mt-2 text-sm text-taskoo-muted">
+            <p className="mt-2 text-sm leading-relaxed text-taskoo-muted">
               {t('modal.thankYouBody', {
                 role: t(`modal.roles.${role}`),
+                category,
                 area,
               })}
             </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-6 rounded-xl bg-taskoo-navy px-6 py-2.5 text-sm font-semibold text-white"
-            >
-              {t('modal.done')}
-            </button>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+              <button
+                type="button"
+                onClick={resetForAnother}
+                className="rounded-lg border border-taskoo-navy bg-white px-5 py-2.5 text-xs font-bold text-taskoo-navy hover:bg-taskoo-surface"
+              >
+                {t('modal.registerAnother')}
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg bg-taskoo-navy px-6 py-2.5 text-xs font-bold text-white hover:bg-taskoo-navy-mid"
+              >
+                {t('modal.done')}
+              </button>
+            </div>
           </div>
         )}
       </div>
