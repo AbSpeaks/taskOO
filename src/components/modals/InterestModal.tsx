@@ -238,6 +238,19 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                 area,
               })}
             </p>
+            <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50/70 p-4 text-left">
+              <p className="text-xs font-extrabold text-taskoo-navy">
+                {t('modal.thankYouBenefitsTitle')}
+              </p>
+              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-taskoo-ink">
+                {(t('modal.thankYouBenefits', { returnObjects: true }) as string[]).map((line) => (
+                  <li key={line} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               <button
                 type="button"

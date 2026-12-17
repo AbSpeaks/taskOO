@@ -14,7 +14,7 @@ export const en = {
     trades: 'Work List',
     howToJoin: 'How It Works',
     suppliers: 'Material Shops',
-    trust: 'Trust & Areas',
+    trust: 'Benefits & Trust',
     cta: 'I Want Work',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
@@ -131,6 +131,42 @@ export const en = {
     note: 'Honest note: Free to join. We are starting soon in Nashik. Work is not guaranteed — we save your name and will contact you as local requests grow.',
   },
   benefits: {
+    workerAdvantagesEyebrow: 'BENEFITS FOR WORKERS',
+    workerAdvantagesTitle: 'How Registering Helps You Get More & Better Work',
+    workerAdvantagesSubtitle:
+      'Simple practical advantages for plumbers, painters, electricians, masons, drivers, cleaners, and helpers in Nashik:',
+    workerAdvantages: [
+      {
+        id: 'nearby',
+        title: 'Work Near Your Home',
+        desc: 'Get work in your own Nashik area (Panchavati, Satpur, Ambad, CIDCO...) and save daily bus, auto, and petrol money.',
+      },
+      {
+        id: 'no_naka',
+        title: 'Less Waiting at Labour Naka',
+        desc: 'Customers and contractors can find your name and call your phone directly instead of you waiting on the road all morning.',
+      },
+      {
+        id: 'full_money',
+        title: 'No Agent Cut — Keep Full Wages',
+        desc: 'Joining is free. You decide your daily rate with the customer and take full payment directly in Cash or UPI.',
+      },
+      {
+        id: 'first_call',
+        title: 'Priority Call on Early List',
+        desc: 'Workers who join early are placed on our first Nashik list so our team calls or messages you first when work opens in your area.',
+      },
+      {
+        id: 'no_cert',
+        title: 'No Certificate or Resume Needed',
+        desc: 'Daily helpers, experienced mistri, and skilled workers all have equal chance — only your work and mobile number matter.',
+      },
+      {
+        id: 'shops',
+        title: 'More Repeat & Shop Work',
+        desc: 'Families, builders, and nearby material shops can contact you again whenever they need someone reliable for fitting or repairs.',
+      },
+    ],
     eyebrow: 'MONEY, TRUST & AREAS',
     title: 'Clear Answers Before You Join',
     points: [
@@ -225,6 +261,12 @@ export const en = {
     thankYouTitle: 'Saved! Thank you, {{name}}.',
     thankYouBody:
       'We saved your name for {{category}} in {{area}}, Nashik ({{role}}). Joining is free, and we will call or message you when we start.',
+    thankYouBenefitsTitle: 'What you get on our early Nashik list:',
+    thankYouBenefits: [
+      'No joining fee & zero agent cut — full wages by Cash or UPI directly.',
+      'Your name stays on the early list for work calls near your Nashik area.',
+      'Only the Taskoo team sees your number — email hello@taskoo.in anytime to remove it.',
+    ],
     done: 'Close',
     registerAnother: 'Add Another Person',
     areas: [
