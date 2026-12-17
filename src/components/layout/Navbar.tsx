@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Menu, X, UserPlus, Megaphone } from 'lucide-react';
 import { TaskooLogo } from '../brand/TaskooLogo';
+import { AppLanguage } from '../../i18n';
 
 export type PortalRole = 'professional' | 'customer' | 'supplier';
 
@@ -14,14 +15,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
 
-  const currentLang = i18n.language === 'mr' ? 'mr' : 'en';
+  const currentLang: AppLanguage =
+    i18n.language === 'mr' ? 'mr' : i18n.language === 'hi' ? 'hi' : 'en';
 
   useEffect(() => {
     const px = fontScale === 'sm' ? '14px' : fontScale === 'lg' ? '18px' : '16px';
     document.documentElement.style.fontSize = px;
   }, [fontScale]);
 
-  const setLang = (lang: 'en' | 'mr') => {
+  const setLang = (lang: AppLanguage) => {
     i18n.changeLanguage(lang);
   };
 
@@ -30,7 +32,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
     { label: t('nav.trades'), href: '#trades' },
     { label: t('nav.howToJoin'), href: '#how-to-join' },
     { label: t('nav.suppliers'), href: '#three-groups' },
-    { label: t('nav.helpline'), href: '#coverage' },
+    { label: t('nav.trust'), href: '#coverage' },
+  ];
+
+  const langOptions: Array<{ code: AppLanguage; label: string }> = [
+    { code: 'mr', label: 'मराठी' },
+    { code: 'hi', label: 'हिंदी' },
+    { code: 'en', label: 'English' },
   ];
 
   return (
@@ -38,24 +46,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
       className="sticky top-0 z-40 w-full bg-white shadow-sm"
     >
-      {/* Top GoI / GIGW Accessibility & Language Utility Strip */}
+      {/* Top Accessibility & Large Language Switcher Bar */}
       <div className="bg-taskoo-navy text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
-          <span className="truncate font-medium text-slate-200">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
+          <span className="hidden truncate font-medium text-slate-200 sm:inline">
             {t('utility.portalTag')}
           </span>
 
-          <div className="flex shrink-0 items-center gap-3">
-            {/* A- A A+ Font Size Controls (GIGW / e-Shram pattern) */}
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+            {/* A- A A+ Font Size Controls */}
             <div
-              className="hidden items-center gap-1 border-r border-white/20 pr-3 sm:inline-flex"
+              className="hidden items-center gap-1 border-r border-white/20 pr-3 md:inline-flex"
               aria-label={t('utility.fontSizeLabel')}
             >
               <button
                 type="button"
                 onClick={() => setFontScale('sm')}
                 aria-pressed={fontScale === 'sm'}
-                className={`rounded px-1.5 py-0.5 text-[11px] font-bold transition-colors ${
+                className={`rounded px-2 py-0.5 text-xs font-bold transition-colors ${
                   fontScale === 'sm' ? 'bg-white text-taskoo-navy' : 'text-slate-200 hover:bg-white/10'
                 }`}
               >
@@ -65,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
                 type="button"
                 onClick={() => setFontScale('md')}
                 aria-pressed={fontScale === 'md'}
-                className={`rounded px-1.5 py-0.5 text-xs font-bold transition-colors ${
+                className={`rounded px-2 py-0.5 text-xs font-bold transition-colors ${
                   fontScale === 'md' ? 'bg-white text-taskoo-navy' : 'text-slate-200 hover:bg-white/10'
                 }`}
               >
@@ -75,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
                 type="button"
                 onClick={() => setFontScale('lg')}
                 aria-pressed={fontScale === 'lg'}
-                className={`rounded px-1.5 py-0.5 text-sm font-bold transition-colors ${
+                className={`rounded px-2 py-0.5 text-sm font-bold transition-colors ${
                   fontScale === 'lg' ? 'bg-white text-taskoo-navy' : 'text-slate-200 hover:bg-white/10'
                 }`}
               >
@@ -83,42 +91,43 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
               </button>
             </div>
 
-            {/* Prominent Language Switcher */}
-            <div
-              role="group"
-              aria-label="Language switcher"
-              className="inline-flex items-center rounded border border-white/25 bg-white/10 p-0.5 text-xs font-bold"
-            >
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                aria-pressed={currentLang === 'en'}
-                className={`rounded px-2 py-0.5 transition-colors ${
-                  currentLang === 'en'
-                    ? 'bg-white text-taskoo-navy'
-                    : 'text-white hover:bg-white/15'
-                }`}
+            {/* Large Language Switcher (मराठी / हिंदी / English) */}
+            <div className="flex w-full items-center justify-between gap-2 sm:w-auto">
+              <span className="text-xs font-semibold text-slate-300 sm:hidden">
+                {t('utility.langLabel')}:
+              </span>
+              <div
+                role="group"
+                aria-label="Language switcher"
+                className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/10 p-1"
               >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('mr')}
-                aria-pressed={currentLang === 'mr'}
-                className={`rounded px-2 py-0.5 transition-colors ${
-                  currentLang === 'mr'
-                    ? 'bg-taskoo-orange text-white'
-                    : 'text-white hover:bg-white/15'
-                }`}
-              >
-                मराठी
-              </button>
+                {langOptions.map((opt) => {
+                  const active = currentLang === opt.code;
+                  return (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      onClick={() => setLang(opt.code)}
+                      aria-pressed={active}
+                      className={`rounded-md px-3 py-1 text-xs font-extrabold transition-colors sm:px-3.5 sm:text-sm ${
+                        active
+                          ? opt.code === 'en'
+                            ? 'bg-white text-taskoo-navy'
+                            : 'bg-taskoo-orange text-white shadow-sm'
+                          : 'text-white hover:bg-white/15'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Portal Header */}
+      {/* Main Header */}
       <div className="border-b border-taskoo-border bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <a
@@ -145,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal('professional')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-taskoo-orange px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-taskoo-orange-hover sm:px-4 sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-taskoo-orange px-3.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-taskoo-orange-hover sm:px-4 sm:text-sm"
             >
               <UserPlus className="h-4 w-4 shrink-0" />
               <span>{t('nav.cta')}</span>
@@ -164,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
         </div>
       </div>
 
-      {/* Notice / Announcement Strip (MAHABOCW / e-Shram pattern) */}
+      {/* Clear Free-to-Join Notice Strip */}
       <div className="border-b border-orange-200 bg-orange-50">
         <div className="mx-auto flex max-w-6xl items-center gap-2.5 px-4 py-2 text-xs text-taskoo-navy sm:px-6 lg:px-8">
           <span className="inline-flex shrink-0 items-center gap-1 rounded bg-taskoo-orange px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase text-white">

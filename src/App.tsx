@@ -7,6 +7,8 @@ import { HowToJoinSection } from './components/sections/HowToJoinSection';
 import { BenefitsAndCoverage } from './components/sections/BenefitsAndCoverage';
 import { InterestModal } from './components/modals/InterestModal';
 import { LegalModal } from './components/modals/LegalModal';
+import { LanguagePromptModal } from './components/modals/LanguagePromptModal';
+import { hasSavedLanguageChoice } from './i18n';
 
 export function App() {
   const [modalState, setModalState] = useState<{
@@ -14,6 +16,7 @@ export function App() {
     category?: string;
   } | null>(null);
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | null>(null);
+  const [showLangPrompt, setShowLangPrompt] = useState<boolean>(() => !hasSavedLanguageChoice());
 
   const openModal = (role: PortalRole, preselectedCategory?: string) => {
     setModalState({ role, category: preselectedCategory });
@@ -31,6 +34,11 @@ export function App() {
       </main>
 
       <MinimalFooter onOpenLegal={setLegalDoc} />
+
+      <LanguagePromptModal
+        open={showLangPrompt}
+        onClose={() => setShowLangPrompt(false)}
+      />
 
       <InterestModal
         role={modalState?.role ?? null}

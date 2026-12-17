@@ -1,13 +1,15 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  HardHat,
-  Zap,
   Droplets,
-  Hammer,
+  Zap,
   PaintRoller,
-  Wind,
+  HardHat,
+  Hammer,
   Users,
+  Truck,
+  Sparkles,
+  Wind,
   Briefcase,
   ArrowRight,
 } from 'lucide-react';
@@ -17,7 +19,18 @@ interface TradesDirectoryProps {
   onOpenModal: (role: PortalRole, preselectedCategory?: string) => void;
 }
 
-const TRADE_ICONS = [HardHat, Zap, Droplets, Hammer, PaintRoller, Wind, Users, Briefcase];
+const TRADE_ICONS = [
+  Droplets,
+  Zap,
+  PaintRoller,
+  HardHat,
+  Hammer,
+  Users,
+  Truck,
+  Sparkles,
+  Wind,
+  Briefcase,
+];
 
 export const TradesDirectory: React.FC<TradesDirectoryProps> = ({ onOpenModal }) => {
   const { t } = useTranslation();
@@ -40,7 +53,7 @@ export const TradesDirectory: React.FC<TradesDirectoryProps> = ({ onOpenModal })
           <p className="mt-1.5 text-sm text-taskoo-muted sm:text-base">{t('trades.subtitle')}</p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {trades.map((trade, idx) => {
             const Icon = TRADE_ICONS[idx % TRADE_ICONS.length];
             return (
@@ -48,23 +61,21 @@ export const TradesDirectory: React.FC<TradesDirectoryProps> = ({ onOpenModal })
                 key={trade.id}
                 type="button"
                 onClick={() => onOpenModal('professional', trade.title)}
-                className="group flex flex-col justify-between rounded-xl border border-taskoo-border bg-taskoo-surface p-4 text-left transition-all hover:border-taskoo-orange hover:bg-white hover:shadow-card"
+                className="group flex flex-col justify-between rounded-xl border border-taskoo-border bg-taskoo-surface p-3.5 text-left transition-all hover:border-taskoo-orange hover:bg-white hover:shadow-card sm:p-4"
               >
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-taskoo-navy group-hover:border-orange-200 group-hover:bg-orange-50 group-hover:text-taskoo-orange-hover">
+                <div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-taskoo-navy group-hover:border-orange-200 group-hover:bg-orange-50 group-hover:text-taskoo-orange-hover">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-base font-bold text-taskoo-navy">
-                      {trade.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-taskoo-muted">{trade.sub}</p>
-                  </div>
+                  <h3 className="mt-3 font-display text-sm font-extrabold text-taskoo-navy sm:text-base">
+                    {trade.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-snug text-taskoo-muted">{trade.sub}</p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-taskoo-border/80 pt-2.5 text-xs font-bold text-taskoo-blue group-hover:text-taskoo-orange-hover">
+                <div className="mt-3 flex items-center justify-between border-t border-taskoo-border/80 pt-2 text-xs font-bold text-taskoo-blue group-hover:text-taskoo-orange-hover">
                   <span>{t('trades.tapHint')}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </div>
               </button>
             );

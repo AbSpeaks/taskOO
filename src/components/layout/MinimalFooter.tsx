@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { TaskooLogo } from '../brand/TaskooLogo';
 
 interface MinimalFooterProps {
@@ -21,7 +21,7 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ onOpenLegal }) => 
             <TaskooLogo variant="dark" />
             <p className="mt-3 text-sm font-semibold text-white">{t('footer.positioning')}</p>
             <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-300">
-              <MapPin className="h-3.5 w-3.5 text-taskoo-orange" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-taskoo-orange" />
               {t('footer.location')}
             </p>
           </div>
@@ -31,13 +31,13 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ onOpenLegal }) => 
               {t('footer.contactTitle')}
             </p>
             <div className="mt-3 space-y-2 text-xs text-slate-300">
-              <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-sky-400" />
-                <span>{t('footer.phone')}</span>
+              <p className="flex items-start gap-2 leading-relaxed">
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
+                <span>{t('footer.honestContact')}</span>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-sky-400" />
-                <a href="mailto:hello@taskoo.in" className="hover:text-white transition-colors">
+                <Mail className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                <a href="mailto:hello@taskoo.in" className="font-semibold text-white hover:underline">
                   {t('footer.email')}
                 </a>
               </p>
@@ -55,7 +55,7 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ onOpenLegal }) => 
               {t('nav.howToJoin')}
             </a>
             <a href="#coverage" className="hover:text-white transition-colors">
-              {t('nav.helpline')}
+              {t('nav.trust')}
             </a>
           </nav>
         </div>

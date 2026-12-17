@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, MapPin, PhoneCall } from 'lucide-react';
+import { CheckCircle2, MapPin, Mail } from 'lucide-react';
 import { PortalRole } from '../layout/Navbar';
 
 interface BenefitsAndCoverageProps {
@@ -22,7 +22,7 @@ export const BenefitsAndCoverage: React.FC<BenefitsAndCoverageProps> = ({ onOpen
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left: 4 Clear Key Points */}
+          {/* Left: Money, Free Joining, Privacy, and Non-Govt Clarity */}
           <div className="min-w-0 lg:col-span-7">
             <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-taskoo-blue">
               {t('benefits.eyebrow')}
@@ -53,11 +53,11 @@ export const BenefitsAndCoverage: React.FC<BenefitsAndCoverageProps> = ({ onOpen
             </div>
           </div>
 
-          {/* Right: Nashik Coverage Box + Quick Register */}
+          {/* Right: Areas We Work In + Contact Link */}
           <div className="min-w-0 lg:col-span-5">
             <div className="rounded-xl border border-taskoo-border bg-white p-5 shadow-sm sm:p-6">
               <div className="flex items-center gap-2 border-b border-taskoo-border pb-3">
-                <MapPin className="h-5 w-5 text-taskoo-orange" />
+                <MapPin className="h-5 w-5 shrink-0 text-taskoo-orange" />
                 <h3 className="font-display text-lg font-extrabold text-taskoo-navy">
                   {t('benefits.coverageTitle')}
                 </h3>
@@ -79,15 +79,18 @@ export const BenefitsAndCoverage: React.FC<BenefitsAndCoverageProps> = ({ onOpen
                 ))}
               </div>
 
-              <div className="mt-5 flex flex-col gap-2.5 border-t border-taskoo-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-2 text-xs text-taskoo-navy">
-                  <PhoneCall className="h-4 w-4 text-taskoo-blue" />
-                  <span className="font-mono font-bold">{t('hero.helpPhone')}</span>
-                </div>
+              <div className="mt-5 flex flex-col gap-3 border-t border-taskoo-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <a
+                  href="mailto:hello@taskoo.in"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-taskoo-navy hover:text-taskoo-blue"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-taskoo-blue" />
+                  <span>{t('benefits.contactCtaHint')}</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => onOpenModal('professional')}
-                  className="rounded-lg bg-taskoo-orange px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-taskoo-orange-hover"
+                  className="shrink-0 rounded-lg bg-taskoo-orange px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-taskoo-orange-hover"
                 >
                   {t('hero.cards.worker.btn')}
                 </button>

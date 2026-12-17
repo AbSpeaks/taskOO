@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, CheckCircle2, MapPin, Phone } from 'lucide-react';
+import { X, CheckCircle2, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { PortalRole } from '../layout/Navbar';
 
 interface InterestModalProps {
@@ -103,7 +103,7 @@ export const InterestModal: React.FC<InterestModalProps> = ({
 
         {!submitted ? (
           <>
-            <span className="inline-block rounded bg-sky-100 px-2 py-0.5 font-mono text-[11px] font-bold text-taskoo-blue">
+            <span className="inline-block rounded bg-orange-100 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-taskoo-orange-hover">
               {t('modal.placeholderBadge')}
             </span>
             <h2
@@ -156,7 +156,7 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                 </div>
               </div>
 
-              {/* Tap Buttons for Work / Trade (No small dropdown!) */}
+              {/* Tap Buttons for Work / Trade */}
               <div>
                 <label className="block text-xs font-bold text-taskoo-navy">
                   {t(`modal.categoryLabel.${role}`)}
@@ -209,6 +209,12 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                 </div>
               </div>
 
+              {/* Clear Privacy + Early Launch Honesty Box */}
+              <div className="flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-taskoo-navy">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-taskoo-blue" />
+                <p>{t('modal.privacyHint')}</p>
+              </div>
+
               <button
                 type="submit"
                 className="w-full rounded-lg bg-taskoo-orange px-5 py-3.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-taskoo-orange-hover"
@@ -219,7 +225,7 @@ export const InterestModal: React.FC<InterestModalProps> = ({
           </>
         ) : (
           <div className="py-6 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-teal-200 bg-teal-50 text-teal-700">
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <h3 className="mt-4 font-display text-xl font-extrabold text-taskoo-navy">
