@@ -55,7 +55,7 @@ export function App() {
       {demoEnabled && <DemoShellBanner currentRoute={route} />}
       {isHomeRoute && <Navbar onOpenModal={openModal} />}
 
-      <main className="flex-1">
+      <main className={`flex-1 ${!isHomeRoute ? 'bg-taskoo-surface' : ''}`}>
         {demoEnabled && route === '/worker' ? (
           <WorkerPortal />
         ) : demoEnabled && route === '/agent' ? (

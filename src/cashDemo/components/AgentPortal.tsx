@@ -61,37 +61,46 @@ export const AgentPortal: React.FC = () => {
 
   if (!loggedAgent) {
     return (
-      <div className="mx-auto max-w-md px-4 py-8">
-        <div className="rounded-2xl border border-taskoo-border bg-white p-6 shadow-card">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-taskoo-navy text-white">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div className="grid items-center gap-6 rounded-2xl border border-taskoo-border bg-white p-6 shadow-card sm:p-8 md:grid-cols-2">
+          <div>
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-taskoo-navy text-white">
               <Truck className="h-5 w-5 text-taskoo-orange" />
             </div>
-            <div>
-              <h1 className="font-display text-xl font-extrabold text-taskoo-navy">
-                Collection Agent Login
-              </h1>
-              <p className="text-xs text-taskoo-muted">Demo: agent001@taskoo.demo / PIN: 1234</p>
+            <h1 className="mt-3 font-display text-2xl font-extrabold text-taskoo-navy">
+              Collection Agent Portal
+            </h1>
+            <p className="mt-1.5 text-sm text-taskoo-muted">
+              Sign in to view assigned Nashik workers, collect ₹199 physical cash in person, and
+              generate cash receipts.
+            </p>
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+              <p className="font-bold">Demo Agent Login:</p>
+              <p className="mt-1 font-mono">agent001@taskoo.demo / PIN: 1234</p>
             </div>
           </div>
 
-          <form onSubmit={handleLogin} className="mt-5 space-y-3.5">
-            <input
-              type="text"
-              required
-              value={loginId}
-              onChange={(e) => setLoginId(e.target.value)}
-              placeholder="Agent Email or Code"
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
-            />
-            <input
-              type="password"
-              required
-              value={loginPin}
-              onChange={(e) => setLoginPin(e.target.value)}
-              placeholder="PIN"
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
-            />
+          <form onSubmit={handleLogin} className="space-y-3.5">
+            <div>
+              <label className="block text-xs font-bold text-taskoo-navy">Agent Email or Code</label>
+              <input
+                type="text"
+                required
+                value={loginId}
+                onChange={(e) => setLoginId(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-taskoo-navy">Agent PIN</label>
+              <input
+                type="password"
+                required
+                value={loginPin}
+                onChange={(e) => setLoginPin(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
+              />
+            </div>
             {loginError && <p className="text-xs font-bold text-rose-700">{loginError}</p>}
             <button
               type="submit"
@@ -158,12 +167,11 @@ export const AgentPortal: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-taskoo-border pb-3">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-taskoo-border pb-3">
         <div>
           <p className="font-mono text-xs font-bold text-taskoo-orange-hover">{loggedAgent.code}</p>
-          <h1 className="font-display text-lg font-extrabold text-taskoo-navy">
+          <h1 className="font-display text-xl font-extrabold text-taskoo-navy">
             {loggedAgent.name}
           </h1>
         </div>
@@ -173,177 +181,191 @@ export const AgentPortal: React.FC = () => {
             setLoggedAgentId(null);
             saveDemoSession(null);
           }}
-          className="inline-flex items-center gap-1 rounded-lg border border-taskoo-border px-3 py-1.5 text-xs font-bold text-taskoo-navy"
+          className="inline-flex items-center gap-1 rounded-lg border border-taskoo-border bg-white px-3 py-1.5 text-xs font-bold text-taskoo-navy"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>Sign Out</span>
         </button>
       </div>
 
-      {/* Simple 3-Stat Dashboard */}
-      <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
-        <div className="rounded-xl border border-orange-200 bg-orange-50 p-3">
-          <p className="text-[11px] font-bold text-orange-900">Pending / Done</p>
-          <p className="mt-0.5 font-display text-lg font-extrabold text-taskoo-navy">
+      {/* Stat Strip */}
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-xl border border-orange-200 bg-white p-3.5">
+          <p className="text-xs font-bold text-taskoo-muted">Pending / Completed</p>
+          <p className="mt-1 font-display text-xl font-extrabold text-taskoo-navy">
             {pendingCount} / {completedCount}
           </p>
         </div>
-        <div className="rounded-xl border border-taskoo-border bg-white p-3">
-          <p className="text-[11px] font-bold text-taskoo-muted">Collected</p>
-          <p className="mt-0.5 font-mono text-lg font-extrabold text-taskoo-navy">
+        <div className="rounded-xl border border-taskoo-border bg-white p-3.5">
+          <p className="text-xs font-bold text-taskoo-muted">Cash Collected</p>
+          <p className="mt-1 font-mono text-xl font-extrabold text-taskoo-navy">
             ₹{ledger.totalCollected}
           </p>
         </div>
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3">
-          <p className="text-[11px] font-bold text-amber-900">Cash Held</p>
-          <p className="mt-0.5 font-mono text-lg font-extrabold text-amber-900">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
+          <p className="text-xs font-bold text-emerald-900">Cash Deposited</p>
+          <p className="mt-1 font-mono text-xl font-extrabold text-emerald-800">
+            ₹{ledger.totalDeposited}
+          </p>
+        </div>
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5">
+          <p className="text-xs font-bold text-amber-900">Cash Currently Held</p>
+          <p className="mt-1 font-mono text-xl font-extrabold text-amber-900">
             ₹{ledger.remaining}
           </p>
         </div>
       </div>
 
-      <p className="mt-2 text-center text-[11px] text-taskoo-muted">
-        Assigned: {assignedWorkers.length} • Cash Deposited: ₹{ledger.totalDeposited}
-      </p>
+      {/* Balanced 2-column Desktop / Clean Stacked Mobile */}
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-12">
+        <div className="space-y-2.5 lg:col-span-6">
+          <h2 className="font-display text-base font-extrabold text-taskoo-navy">
+            Assigned Workers ({assignedWorkers.length})
+          </h2>
 
-      {/* Assigned Workers */}
-      <div className="mt-5 space-y-2.5">
-        <h2 className="font-display text-base font-extrabold text-taskoo-navy">
-          Assigned Workers ({assignedWorkers.length})
-        </h2>
-
-        {assignedWorkers.length === 0 ? (
-          <p className="rounded-xl border border-taskoo-border bg-white p-4 text-xs text-taskoo-muted">
-            No workers assigned yet. Open <strong>Admin</strong> to assign Rahul Patil to{' '}
-            {loggedAgent.code}.
-          </p>
-        ) : (
-          assignedWorkers.map((w) => (
-            <button
-              key={w.id}
-              type="button"
-              onClick={() => {
-                setSelectedWorkerId(w.id);
-                setAmountInput(String(w.registrationFee));
-                setActionError('');
-                setActionSuccess('');
-              }}
-              className={`w-full rounded-xl border p-3.5 text-left ${
-                selectedWorker?.id === w.id
-                  ? 'border-taskoo-orange bg-orange-50/40 ring-1 ring-taskoo-orange'
-                  : 'border-taskoo-border bg-white'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-sm font-extrabold text-taskoo-navy">
-                  {w.name} ({w.id})
-                </span>
-                <StatusBadge status={w.paymentStatus} />
-              </div>
-              <p className="mt-1 flex items-center gap-2 text-xs text-taskoo-muted">
-                <Phone className="h-3 w-3" /> {w.mobileNumber} •{' '}
-                <strong className="font-mono text-taskoo-navy">₹{w.registrationFee}</strong>
-              </p>
-              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-taskoo-muted">
-                <MapPin className="h-3 w-3 shrink-0" /> {w.address}
-              </p>
-            </button>
-          ))
-        )}
-      </div>
-
-      {/* Selected Worker Action Card */}
-      {selectedWorker && (
-        <div className="mt-5 rounded-2xl border border-taskoo-border bg-white p-5 shadow-card">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-base font-extrabold text-taskoo-navy">
-              Collect Cash — {selectedWorker.name}
-            </h3>
-            <span className="font-mono text-sm font-extrabold text-taskoo-orange-hover">
-              ₹{isLocked ? 0 : selectedWorker.registrationFee}
-            </span>
-          </div>
-
-          {actionError && (
-            <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-rose-50 p-2.5 text-xs font-bold text-rose-800">
-              <AlertCircle className="h-4 w-4 shrink-0" /> {actionError}
+          {assignedWorkers.length === 0 ? (
+            <p className="rounded-xl border border-taskoo-border bg-white p-4 text-sm text-taskoo-muted">
+              No workers assigned yet. Open <strong>Admin</strong> to assign Rahul Patil to{' '}
+              {loggedAgent.code}.
             </p>
-          )}
-          {actionSuccess && (
-            <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-emerald-50 p-2.5 text-xs font-bold text-emerald-900">
-              <CheckCircle2 className="h-4 w-4 shrink-0" /> {actionSuccess}
-            </p>
-          )}
-
-          {isLocked && selectedCollection ? (
-            <div className="mt-4 space-y-3">
-              <p className="flex items-center gap-2 rounded-lg bg-emerald-50 p-3 text-xs font-bold text-emerald-900">
-                <Lock className="h-4 w-4 shrink-0" />
-                Locked ({selectedCollection.receiptNumber}) — cannot be edited.
-              </p>
-              <button
-                type="button"
-                onClick={() => setReceiptModal(selectedCollection)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white"
-              >
-                <Receipt className="h-4 w-4" />
-                <span>View / Download Receipt</span>
-              </button>
-            </div>
           ) : (
-            <form onSubmit={openConfirm} className="mt-4 space-y-3">
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-xs font-bold text-taskoo-navy">Cash (₹)</label>
-                  <input
-                    type="number"
-                    required
-                    value={amountInput}
-                    onChange={(e) => setAmountInput(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-base font-bold sm:text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-taskoo-navy">
-                    Worker OTP (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    value={otpInput}
-                    onChange={(e) => setOtpInput(e.target.value)}
-                    placeholder="4-digit"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-base sm:text-sm"
-                  />
-                </div>
-              </div>
-
+            assignedWorkers.map((w) => (
               <button
-                type="submit"
-                className="w-full rounded-xl bg-taskoo-orange px-4 py-3.5 text-sm font-extrabold text-white hover:bg-taskoo-orange-hover"
-              >
-                CONFIRM CASH RECEIVED
-              </button>
-
-              <button
+                key={w.id}
                 type="button"
                 onClick={() => {
-                  const res = markCollectionFailed({
-                    workerId: selectedWorker.id,
-                    agentId: loggedAgent.id,
-                    reason: 'Unavailable during visit',
-                  });
-                  if (res.ok) setActionSuccess('Marked as COLLECTION_FAILED.');
+                  setSelectedWorkerId(w.id);
+                  setAmountInput(String(w.registrationFee));
+                  setActionError('');
+                  setActionSuccess('');
                 }}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800"
+                className={`w-full rounded-xl border p-4 text-left ${
+                  selectedWorker?.id === w.id
+                    ? 'border-taskoo-orange bg-white ring-2 ring-taskoo-orange/40'
+                    : 'border-taskoo-border bg-white hover:border-taskoo-blue'
+                }`}
               >
-                <XCircle className="h-3.5 w-3.5" />
-                <span>Mark Failed</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-sm font-extrabold text-taskoo-navy">
+                    {w.name} ({w.id})
+                  </span>
+                  <StatusBadge status={w.paymentStatus} />
+                </div>
+                <p className="mt-1 flex items-center gap-2 text-xs text-taskoo-muted">
+                  <Phone className="h-3 w-3" /> {w.mobileNumber} •{' '}
+                  <strong className="font-mono text-taskoo-navy">₹{w.registrationFee}</strong>
+                </p>
+                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-taskoo-muted">
+                  <MapPin className="h-3 w-3 shrink-0" /> {w.address}
+                </p>
               </button>
-            </form>
+            ))
           )}
         </div>
-      )}
+
+        <div className="lg:col-span-6">
+          {selectedWorker ? (
+            <div className="rounded-2xl border border-taskoo-border bg-white p-5 shadow-card">
+              <div className="flex items-center justify-between gap-2 border-b border-taskoo-border pb-3">
+                <div>
+                  <span className="font-mono text-xs font-bold text-taskoo-blue">
+                    {selectedWorker.id}
+                  </span>
+                  <h3 className="font-display text-lg font-extrabold text-taskoo-navy">
+                    {selectedWorker.name}
+                  </h3>
+                </div>
+                <span className="font-mono text-base font-extrabold text-taskoo-orange-hover">
+                  ₹{isLocked ? 0 : selectedWorker.registrationFee}
+                </span>
+              </div>
+
+              {actionError && (
+                <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-rose-50 p-2.5 text-xs font-bold text-rose-800">
+                  <AlertCircle className="h-4 w-4 shrink-0" /> {actionError}
+                </p>
+              )}
+              {actionSuccess && (
+                <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-emerald-50 p-2.5 text-xs font-bold text-emerald-900">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" /> {actionSuccess}
+                </p>
+              )}
+
+              {isLocked && selectedCollection ? (
+                <div className="mt-4 space-y-3">
+                  <p className="flex items-center gap-2 rounded-lg bg-emerald-50 p-3 text-xs font-bold text-emerald-900">
+                    <Lock className="h-4 w-4 shrink-0" />
+                    Locked ({selectedCollection.receiptNumber}) — cannot be edited.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setReceiptModal(selectedCollection)}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white"
+                  >
+                    <Receipt className="h-4 w-4" />
+                    <span>View / Download Receipt</span>
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={openConfirm} className="mt-4 space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-taskoo-navy">Cash (₹)</label>
+                      <input
+                        type="number"
+                        required
+                        value={amountInput}
+                        onChange={(e) => setAmountInput(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-base font-bold sm:text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-taskoo-navy">
+                        Worker OTP (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={otpInput}
+                        onChange={(e) => setOtpInput(e.target.value)}
+                        placeholder="4-digit"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-base sm:text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full rounded-xl bg-taskoo-orange px-4 py-3.5 text-sm font-extrabold text-white hover:bg-taskoo-orange-hover"
+                  >
+                    CONFIRM CASH RECEIVED
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const res = markCollectionFailed({
+                        workerId: selectedWorker.id,
+                        agentId: loggedAgent.id,
+                        reason: 'Unavailable during visit',
+                      });
+                      if (res.ok) setActionSuccess('Marked as COLLECTION_FAILED.');
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800"
+                  >
+                    <XCircle className="h-3.5 w-3.5" />
+                    <span>Mark Failed</span>
+                  </button>
+                </form>
+              )}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-taskoo-border bg-white p-6 text-sm text-taskoo-muted">
+              Select a worker on the left to record cash collection.
+            </div>
+          )}
+        </div>
+      </div>
 
       {showConfirmDialog && selectedWorker && (
         <div

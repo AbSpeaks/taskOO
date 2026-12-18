@@ -27,7 +27,7 @@ import { StatusBadge } from './StatusBadge';
 import { ReceiptModal } from './ReceiptModal';
 import { CashCollection, CollectionAgent } from '../types';
 
-type AdminTab = 'workers' | 'settlement' | 'agents';
+type AdminTab = 'overview' | 'agents';
 
 export const AdminPortal: React.FC = () => {
   const state = useCashDemoState();
@@ -40,17 +40,15 @@ export const AdminPortal: React.FC = () => {
   const [loginPin, setLoginPin] = useState(DEMO_ADMIN_PIN);
   const [loginError, setLoginError] = useState('');
 
-  const [tab, setTab] = useState<AdminTab>('workers');
+  const [tab, setTab] = useState<AdminTab>('overview');
   const [bannerMsg, setBannerMsg] = useState('');
   const [bannerErr, setBannerErr] = useState('');
   const [receiptModal, setReceiptModal] = useState<CashCollection | null>(null);
   const [selectedAssignments, setSelectedAssignments] = useState<Record<string, string>>({});
 
-  // Settlement
   const [depositInputs, setDepositInputs] = useState<Record<string, string>>({});
   const [remarkInputs, setRemarkInputs] = useState<Record<string, string>>({});
 
-  // Agents
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
   const [agentCode, setAgentCode] = useState('');
   const [agentName, setAgentName] = useState('');
@@ -71,35 +69,48 @@ export const AdminPortal: React.FC = () => {
 
   if (!adminEmail) {
     return (
-      <div className="mx-auto max-w-md px-4 py-8">
-        <div className="rounded-2xl border border-taskoo-border bg-white p-6 shadow-card">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-taskoo-navy text-white">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div className="grid items-center gap-6 rounded-2xl border border-taskoo-border bg-white p-6 shadow-card sm:p-8 md:grid-cols-2">
+          <div>
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-taskoo-navy text-white">
               <Shield className="h-5 w-5 text-taskoo-orange" />
             </div>
-            <div>
-              <h1 className="font-display text-xl font-extrabold text-taskoo-navy">Admin Login</h1>
-              <p className="text-xs text-taskoo-muted">
-                Demo: {DEMO_ADMIN_EMAIL} / PIN: {DEMO_ADMIN_PIN}
+            <h1 className="mt-3 font-display text-2xl font-extrabold text-taskoo-navy">
+              Admin Cash Collections
+            </h1>
+            <p className="mt-1.5 text-sm text-taskoo-muted">
+              Assign pending workers to field agents, monitor physical cash collected, and confirm
+              agent settlement deposits.
+            </p>
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+              <p className="font-bold">Demo Admin Login:</p>
+              <p className="mt-1 font-mono">
+                {DEMO_ADMIN_EMAIL} / PIN: {DEMO_ADMIN_PIN}
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleLogin} className="mt-5 space-y-3.5">
-            <input
-              type="email"
-              required
-              value={loginEmail}
-              onChange={(e) => setLoginEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
-            />
-            <input
-              type="password"
-              required
-              value={loginPin}
-              onChange={(e) => setLoginPin(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
-            />
+          <form onSubmit={handleLogin} className="space-y-3.5">
+            <div>
+              <label className="block text-xs font-bold text-taskoo-navy">Admin Email</label>
+              <input
+                type="email"
+                required
+                value={loginEmail}
+                onChange={(e) => setLoginEmail(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-taskoo-navy">Admin PIN</label>
+              <input
+                type="password"
+                required
+                value={loginPin}
+                onChange={(e) => setLoginPin(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm"
+              />
+            </div>
             {loginError && <p className="text-xs font-bold text-rose-700">{loginError}</p>}
             <button
               type="submit"
@@ -197,44 +208,76 @@ export const AdminPortal: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-      <div className="flex items-center justify-between gap-2 border-b border-taskoo-border pb-3">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-taskoo-border pb-3">
         <div>
           <p className="font-mono text-xs font-bold text-taskoo-blue">ADMIN → CASH COLLECTIONS</p>
-          <h1 className="font-display text-xl font-extrabold text-taskoo-navy">
+          <h1 className="font-display text-2xl font-extrabold text-taskoo-navy">
             Collections &amp; Settlement
           </h1>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setAdminEmail(null);
-            saveDemoSession(null);
-          }}
-          className="inline-flex items-center gap-1 rounded-lg border border-taskoo-border px-3 py-1.5 text-xs font-bold text-taskoo-navy"
-        >
-          <LogOut className="h-3.5 w-3.5" />
-          <span>Sign Out</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTab('overview')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold ${
+              tab === 'overview'
+                ? 'bg-taskoo-navy text-white'
+                : 'border border-taskoo-border bg-white text-taskoo-navy'
+            }`}
+          >
+            <Users className="h-3.5 w-3.5" />
+            <span>Workers &amp; Settlement</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('agents')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold ${
+              tab === 'agents'
+                ? 'bg-taskoo-navy text-white'
+                : 'border border-taskoo-border bg-white text-taskoo-navy'
+            }`}
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            <span>Manage Agents</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setAdminEmail(null);
+              saveDemoSession(null);
+            }}
+            className="inline-flex items-center gap-1 rounded-lg border border-taskoo-border bg-white px-3 py-2 text-xs font-bold text-taskoo-navy"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Sign Out</span>
+          </button>
+        </div>
       </div>
 
-      {/* 3 Simple Numbers */}
-      <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+      {/* KPI Row */}
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-xl border border-taskoo-border bg-white p-3.5">
+          <p className="text-xs font-bold text-taskoo-muted">Total Workers</p>
+          <p className="mt-1 font-display text-2xl font-extrabold text-taskoo-navy">
+            {state.workers.length}
+          </p>
+        </div>
         <div className="rounded-xl border border-taskoo-border bg-white p-3.5">
           <p className="text-xs font-bold text-taskoo-muted">Cash Collected</p>
-          <p className="mt-1 font-mono text-xl font-extrabold text-taskoo-navy">
+          <p className="mt-1 font-mono text-2xl font-extrabold text-taskoo-navy">
             ₹{totalCollectedAll}
           </p>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
           <p className="text-xs font-bold text-emerald-900">Deposited</p>
-          <p className="mt-1 font-mono text-xl font-extrabold text-emerald-800">
+          <p className="mt-1 font-mono text-2xl font-extrabold text-emerald-800">
             ₹{totalDepositedAll}
           </p>
         </div>
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5">
-          <p className="text-xs font-bold text-amber-900">With Agents</p>
-          <p className="mt-1 font-mono text-xl font-extrabold text-amber-900">
+          <p className="text-xs font-bold text-amber-900">Cash With Agents</p>
+          <p className="mt-1 font-mono text-2xl font-extrabold text-amber-900">
             ₹{totalRemainingAll}
           </p>
         </div>
@@ -251,184 +294,180 @@ export const AdminPortal: React.FC = () => {
         </p>
       )}
 
-      {/* 3 Simple Tabs */}
-      <div className="mt-5 flex flex-wrap gap-2">
-        {[
-          { id: 'workers' as const, label: 'Workers & Assign', icon: <Users className="h-4 w-4" /> },
-          {
-            id: 'settlement' as const,
-            label: 'Cash Settlement',
-            icon: <IndianRupee className="h-4 w-4" />,
-          },
-          { id: 'agents' as const, label: 'Agents', icon: <UserPlus className="h-4 w-4" /> },
-        ].map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setTab(item.id)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold ${
-              tab === item.id
-                ? 'bg-taskoo-navy text-white'
-                : 'border border-taskoo-border bg-white text-taskoo-navy'
-            }`}
-          >
-            {item.icon}
-            <span>{item.label}</span>
-          </button>
-        ))}
-      </div>
+      {/* VIEW 1: Workers + Cash Settlement Side by Side */}
+      {tab === 'overview' && (
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-12">
+          {/* Left: Workers Assignment & Monitoring */}
+          <div className="space-y-3 lg:col-span-7">
+            <h2 className="font-display text-lg font-extrabold text-taskoo-navy">
+              Workers &amp; Collection Monitoring
+            </h2>
 
-      {/* TAB 1: Unified Assign + Monitoring */}
-      {tab === 'workers' && (
-        <div className="mt-4 space-y-3">
-          {state.workers.map((w) => {
-            const col = state.collections.find(
-              (c) => c.workerId === w.id && c.collectionStatus !== 'COLLECTION_FAILED',
-            );
-            const assigned = w.assignedAgentId
-              ? state.agents.find((a) => a.id === w.assignedAgentId)
-              : undefined;
-            const isLocked =
-              w.paymentStatus === 'CASH_COLLECTED' ||
-              w.paymentStatus === 'SETTLEMENT_PENDING' ||
-              w.paymentStatus === 'SETTLED';
-            const picked = selectedAssignments[w.id] ?? w.assignedAgentId ?? activeAgents[0]?.id ?? '';
+            {state.workers.map((w) => {
+              const col = state.collections.find(
+                (c) => c.workerId === w.id && c.collectionStatus !== 'COLLECTION_FAILED',
+              );
+              const assigned = w.assignedAgentId
+                ? state.agents.find((a) => a.id === w.assignedAgentId)
+                : undefined;
+              const isLocked =
+                w.paymentStatus === 'CASH_COLLECTED' ||
+                w.paymentStatus === 'SETTLEMENT_PENDING' ||
+                w.paymentStatus === 'SETTLED';
+              const picked =
+                selectedAssignments[w.id] ?? w.assignedAgentId ?? activeAgents[0]?.id ?? '';
 
-            return (
-              <div
-                key={w.id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-taskoo-border bg-white p-4 shadow-sm sm:flex-row sm:items-center"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-taskoo-blue">{w.id}</span>
-                    <span className="font-display text-base font-extrabold text-taskoo-navy">
-                      {w.name}
-                    </span>
-                    <StatusBadge status={w.paymentStatus} />
+              return (
+                <div
+                  key={w.id}
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-taskoo-border bg-white p-4 shadow-sm sm:flex-row sm:items-center"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-taskoo-blue">{w.id}</span>
+                      <span className="font-display text-base font-extrabold text-taskoo-navy">
+                        {w.name}
+                      </span>
+                      <StatusBadge status={w.paymentStatus} />
+                    </div>
+                    <p className="mt-1 text-xs text-taskoo-muted">
+                      {w.mobileNumber} • {w.address} • ₹{w.registrationFee}
+                      {assigned ? ` • ${assigned.code}` : ''}
+                    </p>
                   </div>
-                  <p className="mt-1 text-xs text-taskoo-muted">
-                    {w.mobileNumber} • {w.address} • ₹{w.registrationFee}
-                    {assigned ? ` • ${assigned.code}` : ''}
-                  </p>
+
+                  {!isLocked ? (
+                    <div className="flex items-center gap-2">
+                      <select
+                        value={picked}
+                        onChange={(e) =>
+                          setSelectedAssignments((p) => ({ ...p, [w.id]: e.target.value }))
+                        }
+                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold"
+                      >
+                        {activeAgents.map((ag) => (
+                          <option key={ag.id} value={ag.id}>
+                            {ag.code}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => handleAssign(w.id)}
+                        className="rounded-lg bg-taskoo-orange px-3.5 py-2 text-xs font-extrabold text-white"
+                      >
+                        {assigned ? 'Reassign' : 'Assign'}
+                      </button>
+                    </div>
+                  ) : (
+                    col && (
+                      <button
+                        type="button"
+                        onClick={() => setReceiptModal(col)}
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-mono text-xs font-bold text-emerald-800"
+                      >
+                        <Receipt className="h-3.5 w-3.5" />
+                        <span>{col.receiptNumber}</span>
+                      </button>
+                    )
+                  )}
                 </div>
-
-                {!isLocked ? (
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={picked}
-                      onChange={(e) =>
-                        setSelectedAssignments((p) => ({ ...p, [w.id]: e.target.value }))
-                      }
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold"
-                    >
-                      {activeAgents.map((ag) => (
-                        <option key={ag.id} value={ag.id}>
-                          {ag.code}
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="button"
-                      onClick={() => handleAssign(w.id)}
-                      className="rounded-lg bg-taskoo-orange px-3.5 py-2 text-xs font-extrabold text-white"
-                    >
-                      {assigned ? 'Reassign' : 'Assign'}
-                    </button>
-                  </div>
-                ) : (
-                  col && (
-                    <button
-                      type="button"
-                      onClick={() => setReceiptModal(col)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-mono text-xs font-bold text-emerald-800"
-                    >
-                      <Receipt className="h-3.5 w-3.5" />
-                      <span>{col.receiptNumber}</span>
-                    </button>
-                  )
-                )}
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* TAB 2: Simple Per-Agent Settlement Cards */}
-      {tab === 'settlement' && (
-        <div className="mt-4 space-y-4">
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={downloadCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-taskoo-border bg-white px-3 py-1.5 text-xs font-bold text-taskoo-navy"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Download CSV Report</span>
-            </button>
+              );
+            })}
           </div>
 
-          {state.agents.map((ag) => {
-            const l = getAgentCashLedger(state, ag.id);
-            return (
-              <div
-                key={ag.id}
-                className="rounded-xl border border-taskoo-border bg-white p-4 shadow-sm"
+          {/* Right: Agent Cash Settlement */}
+          <div className="space-y-3 lg:col-span-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-1.5 font-display text-lg font-extrabold text-taskoo-navy">
+                <IndianRupee className="h-4 w-4 text-taskoo-orange" />
+                <span>Cash Settlement</span>
+              </h2>
+              <button
+                type="button"
+                onClick={downloadCsv}
+                className="inline-flex items-center gap-1 rounded-lg border border-taskoo-border bg-white px-2.5 py-1.5 text-xs font-bold text-taskoo-navy"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-base font-extrabold text-taskoo-navy">
+                <Download className="h-3.5 w-3.5" />
+                <span>CSV</span>
+              </button>
+            </div>
+
+            {state.agents.map((ag) => {
+              const l = getAgentCashLedger(state, ag.id);
+              return (
+                <div
+                  key={ag.id}
+                  className="rounded-xl border border-taskoo-border bg-white p-4 shadow-sm"
+                >
+                  <h3 className="font-display text-sm font-extrabold text-taskoo-navy">
                     {ag.name}
                   </h3>
-                  <span className="font-mono text-xs text-taskoo-muted">
-                    Collected: ₹{l.totalCollected} | Deposited: ₹{l.totalDeposited} |{' '}
-                    <strong className="text-amber-900">Remaining: ₹{l.remaining}</strong>
-                  </span>
-                </div>
-
-                {l.remaining > 0 && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-taskoo-border pt-3">
-                    <input
-                      type="number"
-                      min={1}
-                      max={l.remaining}
-                      value={depositInputs[ag.id] ?? String(l.remaining)}
-                      onChange={(e) =>
-                        setDepositInputs((p) => ({ ...p, [ag.id]: e.target.value }))
-                      }
-                      className="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-xs font-bold"
-                    />
-                    <input
-                      type="text"
-                      value={remarkInputs[ag.id] ?? ''}
-                      onChange={(e) =>
-                        setRemarkInputs((p) => ({ ...p, [ag.id]: e.target.value }))
-                      }
-                      placeholder="Remarks (optional)"
-                      className="min-w-[160px] flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => handleDeposit(ag.id, l.remaining)}
-                      className="rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs font-extrabold text-white"
-                    >
-                      Confirm Receipt of Cash
-                    </button>
+                  <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
+                    <div className="rounded-lg bg-taskoo-surface p-2">
+                      <span className="block text-[11px] text-taskoo-muted">Collected</span>
+                      <strong className="font-mono text-taskoo-navy">₹{l.totalCollected}</strong>
+                    </div>
+                    <div className="rounded-lg bg-emerald-50 p-2">
+                      <span className="block text-[11px] text-emerald-900">Deposited</span>
+                      <strong className="font-mono text-emerald-800">₹{l.totalDeposited}</strong>
+                    </div>
+                    <div className="rounded-lg bg-amber-50 p-2">
+                      <span className="block text-[11px] text-amber-900">Remaining</span>
+                      <strong className="font-mono text-amber-900">₹{l.remaining}</strong>
+                    </div>
                   </div>
-                )}
-              </div>
-            );
-          })}
+
+                  {l.remaining > 0 && (
+                    <div className="mt-3 space-y-2 border-t border-taskoo-border pt-3">
+                      <div className="flex gap-2">
+                        <input
+                          type="number"
+                          min={1}
+                          max={l.remaining}
+                          value={depositInputs[ag.id] ?? String(l.remaining)}
+                          onChange={(e) =>
+                            setDepositInputs((p) => ({ ...p, [ag.id]: e.target.value }))
+                          }
+                          className="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-xs font-bold"
+                        />
+                        <input
+                          type="text"
+                          value={remarkInputs[ag.id] ?? ''}
+                          onChange={(e) =>
+                            setRemarkInputs((p) => ({ ...p, [ag.id]: e.target.value }))
+                          }
+                          placeholder="Remarks"
+                          className="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeposit(ag.id, l.remaining)}
+                        className="w-full rounded-lg bg-emerald-700 px-3 py-2 text-xs font-extrabold text-white"
+                      >
+                        Confirm Receipt of Cash
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      {/* TAB 3: Agents */}
+      {/* VIEW 2: Agent Management */}
       {tab === 'agents' && (
-        <div className="mt-4 space-y-4">
-          <div className="space-y-2.5">
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-12">
+          <div className="space-y-2.5 lg:col-span-7">
+            <h2 className="font-display text-lg font-extrabold text-taskoo-navy">
+              Collection Agents ({state.agents.length})
+            </h2>
             {state.agents.map((a) => (
               <div
                 key={a.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-taskoo-border bg-white p-3.5"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-taskoo-border bg-white p-4 shadow-sm"
               >
                 <div>
                   <p className="font-display text-sm font-extrabold text-taskoo-navy">{a.name}</p>
@@ -458,9 +497,9 @@ export const AdminPortal: React.FC = () => {
 
           <form
             onSubmit={saveAgent}
-            className="grid gap-2.5 rounded-xl border border-taskoo-border bg-white p-4 sm:grid-cols-2"
+            className="space-y-3 rounded-2xl border border-taskoo-border bg-white p-5 shadow-card lg:col-span-5"
           >
-            <h3 className="sm:col-span-2 font-display text-sm font-extrabold text-taskoo-navy">
+            <h3 className="font-display text-base font-extrabold text-taskoo-navy">
               {editingId ? 'Edit Agent' : 'Add New Agent'}
             </h3>
             <input
@@ -469,7 +508,7 @@ export const AdminPortal: React.FC = () => {
               value={agentCode}
               onChange={(e) => setAgentCode(e.target.value)}
               placeholder="Code (e.g. Agent 003)"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="text"
@@ -477,7 +516,7 @@ export const AdminPortal: React.FC = () => {
               value={agentName}
               onChange={(e) => setAgentName(e.target.value)}
               placeholder="Full Name"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="tel"
@@ -485,7 +524,7 @@ export const AdminPortal: React.FC = () => {
               value={agentMobile}
               onChange={(e) => setAgentMobile(e.target.value)}
               placeholder="Mobile Number"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="email"
@@ -493,7 +532,7 @@ export const AdminPortal: React.FC = () => {
               value={agentEmail}
               onChange={(e) => setAgentEmail(e.target.value)}
               placeholder="Login Email"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="text"
@@ -501,11 +540,11 @@ export const AdminPortal: React.FC = () => {
               value={agentPin}
               onChange={(e) => setAgentPin(e.target.value)}
               placeholder="PIN"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <button
               type="submit"
-              className="rounded-lg bg-taskoo-navy px-4 py-2 text-xs font-extrabold text-white"
+              className="w-full rounded-lg bg-taskoo-navy px-4 py-2.5 text-xs font-extrabold text-white"
             >
               {editingId ? 'Save Changes' : 'Add Agent'}
             </button>
