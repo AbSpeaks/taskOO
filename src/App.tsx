@@ -48,10 +48,12 @@ export function App() {
     setModalState({ role, category: preselectedCategory });
   };
 
+  const isHomeRoute = !demoEnabled || route === '/';
+
   return (
     <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-white text-taskoo-ink">
       {demoEnabled && <DemoShellBanner currentRoute={route} />}
-      <Navbar onOpenModal={openModal} />
+      {isHomeRoute && <Navbar onOpenModal={openModal} />}
 
       <main className="flex-1">
         {demoEnabled && route === '/worker' ? (
@@ -70,7 +72,7 @@ export function App() {
         )}
       </main>
 
-      <MinimalFooter onOpenLegal={setLegalDoc} />
+      {isHomeRoute && <MinimalFooter onOpenLegal={setLegalDoc} />}
 
       <LanguagePromptModal
         open={showLangPrompt && route === '/'}
