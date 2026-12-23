@@ -1,14 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, CheckCircle2, MapPin, Phone, ShieldCheck, Banknote } from 'lucide-react';
+import { X, CheckCircle2, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { PortalRole } from '../layout/Navbar';
-import { isCashCollectionDemoEnabled } from '../../cashDemo/featureFlag';
-import {
-  DEMO_REGISTRATION_FEE,
-  registerWorkerWithCash,
-  saveDemoSession,
-} from '../../cashDemo/store';
-import { navigateTo } from '../../cashDemo/components/DemoShellBanner';
 
 interface InterestModalProps {
   role: PortalRole | null;
@@ -27,11 +20,8 @@ export const InterestModal: React.FC<InterestModalProps> = ({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [area, setArea] = useState('');
-  const [address, setAddress] = useState('');
   const [category, setCategory] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [createdWorkerId, setCreatedWorkerId] = useState<string | null>(null);
-  const cashDemoActive = isCashCollectionDemoEnabled() && role === 'professional';
 
   const areas = t('modal.areas', { returnObjects: true }) as string[];
   const categories = role
@@ -47,7 +37,6 @@ export const InterestModal: React.FC<InterestModalProps> = ({
         setCategory(categories[0] || '');
       }
       setSubmitted(false);
-      setCreatedWorkerId(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role, preselectedCategory, i18n.language]);
@@ -64,25 +53,12 @@ export const InterestModal: React.FC<InterestModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (cashDemoActive) {
-      const { worker } = registerWorkerWithCash({
-        name,
-        mobileNumber: phone,
-        address: address || `${area}, Nashik`,
-        area,
-        trade: category,
-      });
-      setCreatedWorkerId(worker.id);
-      saveDemoSession({ role: 'worker', workerId: worker.id });
-    }
     setSubmitted(true);
   };
 
   const resetForAnother = () => {
     setName('');
     setPhone('');
-    setAddress('');
-    setCreatedWorkerId(null);
     setSubmitted(false);
   };
 
@@ -239,34 +215,6 @@ export const InterestModal: React.FC<InterestModalProps> = ({
                 <p>{t('modal.privacyHint')}</p>
               </div>
 
-              {cashDemoActive && (
-                <div className="space-y-3 rounded-xl border-2 border-taskoo-orange bg-orange-50/70 p-3.5 text-xs">
-                  <div>
-                    <label className="block font-bold text-taskoo-navy">
-                      Address in Nashik (for Agent Cash Visit)
-                    </label>
-                    <input
-                      type="text"
-                      value={address}
-                      onChange={(e) => setAddress(e.target.value)}
-                      placeholder="House / street / landmark (optional)"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-taskoo-ink focus:border-taskoo-blue focus:outline-none sm:text-sm"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between font-bold text-taskoo-navy">
-                    <span className="flex items-center gap-1.5">
-                      <Banknote className="h-4 w-4 text-taskoo-orange" />
-                      Payment Method: CASH COLLECTION BY TASKOO AGENT
-                    </span>
-                    <span className="font-mono text-sm">₹{DEMO_REGISTRATION_FEE}</span>
-                  </div>
-                  <p className="text-[11px] text-taskoo-muted">
-                    DEMO MODE: Status starts as <strong>COLLECTION_PENDING</strong>. Payment is
-                    confirmed only after an agent collects cash in person.
-                  </p>
-                </div>
-              )}
-
               <button
                 type="submit"
                 className="w-full rounded-lg bg-taskoo-orange px-5 py-3.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-taskoo-orange-hover"
@@ -284,33 +232,12 @@ export const InterestModal: React.FC<InterestModalProps> = ({
               {t('modal.thankYouTitle', { name })}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-taskoo-muted">
-              {cashDemoActive
-                ? 'Your registration has been submitted successfully. A TASKOO representative will visit you to collect the registration fee. Your payment will be confirmed once the cash is received.'
-                : t('modal.thankYouBody', {
-                    role: t(`modal.roles.${role}`),
-                    category,
-                    area,
-                  })}
+              {t('modal.thankYouBody', {
+                role: t(`modal.roles.${role}`),
+                category,
+                area,
+              })}
             </p>
-            {cashDemoActive && createdWorkerId && (
-              <div className="mt-4 rounded-xl border border-orange-200 bg-orange-50 p-3.5 text-left text-xs text-taskoo-navy">
-                <p className="font-bold">
-                  Worker ID: <span className="font-mono">{createdWorkerId}</span> • Status:{' '}
-                  <span className="font-mono text-orange-900">COLLECTION_PENDING</span> (₹
-                  {DEMO_REGISTRATION_FEE} Cash)
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    navigateTo('/worker');
-                  }}
-                  className="mt-2.5 w-full rounded-lg bg-taskoo-orange px-4 py-2 text-xs font-extrabold text-white hover:bg-taskoo-orange-hover"
-                >
-                  Open Worker Portal (/worker) to View Status &amp; Receipt
-                </button>
-              </div>
-            )}
             <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50/70 p-4 text-left">
               <p className="text-xs font-extrabold text-taskoo-navy">
                 {t('modal.thankYouBenefitsTitle')}
