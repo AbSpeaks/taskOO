@@ -62,7 +62,7 @@ export const mr = {
     helpCardDesc:
       'घरचा कोणी, मित्र किंवा मुकादम १ मिनिटात तुमचे नाव आणि मोबाईल नंबर भरू शकतो.',
     helpContactLabel: 'काही प्रश्न असेल तर?',
-    helpContactValue: 'hello@taskoo.in (सुरू झाल्यावर फोन नंबर देऊ)',
+    helpContactValue: 'taskootechnologies@gmail.com (सुरू झाल्यावर फोन नंबर देऊ)',
   },
   trades: {
     eyebrow: 'कामाची यादी',
@@ -178,7 +178,7 @@ export const mr = {
       },
       {
         title: 'माझा नंबर कोण बघेल?',
-        desc: 'फक्त Taskoo नाशिक टीम. नंबर विकत नाही. काढायचा असल्यास hello@taskoo.in वर लिहा.',
+        desc: 'फक्त Taskoo नाशिक टीम. नंबर विकत नाही. काढायचा असल्यास taskootechnologies@gmail.com वर लिहा.',
       },
       {
         title: 'ही सरकारी योजना आहे का?',
@@ -197,14 +197,14 @@ export const mr = {
       'कॉलेज रोड',
       'इंदिरा नगर',
     ],
-    contactCtaHint: 'मदत किंवा नंबर काढण्यासाठी: hello@taskoo.in',
+    contactCtaHint: 'मदत किंवा नंबर काढण्यासाठी: taskootechnologies@gmail.com',
   },
   footer: {
     positioning: 'Taskoo — नाशिकमध्ये सुरू होणारी खाजगी स्थानिक सेवा (सरकारी योजना नाही).',
     location: 'नाशिक, महाराष्ट्र, भारत',
     contactTitle: 'खरी माहिती',
     honestContact: 'काम सुरू झाल्यावर आमचा फोन, WhatsApp नंबर आणि नाशिक ऑफिसचा पत्ता इथे दिसेल.',
-    email: 'hello@taskoo.in',
+    email: 'taskootechnologies@gmail.com',
     privacy: 'नंबर सुरक्षा',
     terms: 'सोपे नियम',
     rights: 'सर्व हक्क राखीव.',
@@ -215,7 +215,7 @@ export const mr = {
     privacyBody: [
       'सध्या तुमचे नाव आणि मोबाईल नंबर फक्त Taskoo नाशिक टीमकडेच राहील.',
       'आम्ही तुमचा नंबर स्पॅम किंवा फालतू कॉल करणाऱ्यांना अजिबात विकत नाही.',
-      'तुम्हाला तुमचा नंबर कधीही काढायचा असल्यास hello@taskoo.in वर तुमचा नंबर पाठवा — आम्ही लगेच काढून टाकू.',
+      'तुम्हाला तुमचा नंबर कधीही काढायचा असल्यास taskootechnologies@gmail.com वर तुमचा नंबर पाठवा — आम्ही लगेच काढून टाकू.',
     ],
     termsTitle: 'सोपे नियम',
     termsBody: [
@@ -254,7 +254,7 @@ export const mr = {
       supplier: 'तुमच्या दुकानात काय मिळते?',
     },
     privacyHint:
-      '० रुपये (मोफत). काम लवकरच सुरू होत आहे (कामाची गॅरंटी नाही). आम्ही फोन करण्यासाठी तुमचे नाव लिहून घेत आहोत. नंबर फक्त Taskoo टीम बघेल — काढण्यासाठी hello@taskoo.in वर लिहा.',
+      '० रुपये (मोफत). काम लवकरच सुरू होत आहे (कामाची गॅरंटी नाही). आम्ही फोन करण्यासाठी तुमचे नाव लिहून घेत आहोत. नंबर फक्त Taskoo टीम बघेल — काढण्यासाठी taskootechnologies@gmail.com वर लिहा.',
     submit: 'माझे नाव लिहा (मोफत)',
     thankYouTitle: 'झाले! नाव लिहून घेतले, {{name}}.',
     thankYouBody:
@@ -263,7 +263,7 @@ export const mr = {
     thankYouBenefits: [
       '० रुपये फी — मजुरीचे पूर्ण पैसे थेट ग्राहकाकडून रोख किंवा UPI वर घ्या.',
       'आत्ता नाव देणाऱ्यांना नाशिकमध्ये काम सुरू होताच पहिल्यांदा फोन येईल.',
-      'तुमचा नंबर Taskoo कडे सुरक्षित राहील — कधीही काढण्यासाठी hello@taskoo.in वर ईमेल करा.',
+      'तुमचा नंबर Taskoo कडे सुरक्षित राहील — कधीही काढण्यासाठी taskootechnologies@gmail.com वर ईमेल करा.',
     ],
     done: 'बंद करा',
     registerAnother: 'दुसऱ्याचे नाव लिहा',

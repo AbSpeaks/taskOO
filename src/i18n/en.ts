@@ -62,7 +62,7 @@ export const en = {
     helpCardDesc:
       'A friend, son, daughter, or contractor can type your name and phone number in 1 minute.',
     helpContactLabel: 'Need help?',
-    helpContactValue: 'Email hello@taskoo.in (Phone number coming at launch)',
+    helpContactValue: 'Email taskootechnologies@gmail.com (Phone number coming at launch)',
   },
   trades: {
     eyebrow: 'WORK LIST',
@@ -178,7 +178,7 @@ export const en = {
       },
       {
         title: 'Who sees my mobile number?',
-        desc: 'Only the Taskoo Nashik team. We never sell it. Email hello@taskoo.in to remove it anytime.',
+        desc: 'Only the Taskoo Nashik team. We never sell it. Email taskootechnologies@gmail.com to remove it anytime.',
       },
       {
         title: 'Is this a government scheme?',
@@ -197,14 +197,14 @@ export const en = {
       'College Road',
       'Indira Nagar',
     ],
-    contactCtaHint: 'Email hello@taskoo.in to ask or remove number',
+    contactCtaHint: 'Email taskootechnologies@gmail.com to ask or remove number',
   },
   footer: {
     positioning: 'Taskoo — Private local work service starting in Nashik (Not a government scheme).',
     location: 'Nashik, Maharashtra, India',
     contactTitle: 'Honest Contact',
     honestContact: 'Phone, WhatsApp number & Nashik office address will be put here when we launch.',
-    email: 'hello@taskoo.in',
+    email: 'taskootechnologies@gmail.com',
     privacy: 'Number Safety',
     terms: 'Simple Rules',
     rights: 'All rights reserved.',
@@ -215,7 +215,7 @@ export const en = {
     privacyBody: [
       'Only the Taskoo Nashik team sees your name and mobile number right now.',
       'We do NOT sell your number to spam callers.',
-      'Want us to delete your number? Email your mobile number to hello@taskoo.in and we will remove it.',
+      'Want us to delete your number? Email your mobile number to taskootechnologies@gmail.com and we will remove it.',
     ],
     termsTitle: 'Simple Rules',
     termsBody: [
@@ -254,7 +254,7 @@ export const en = {
       supplier: 'What does your shop sell?',
     },
     privacyHint:
-      '₹0 Free. Work is starting soon (not guaranteed). We save your name to call/message you later. Only Taskoo team sees your number — email hello@taskoo.in to remove it.',
+      '₹0 Free. Work is starting soon (not guaranteed). We save your name to call/message you later. Only Taskoo team sees your number — email taskootechnologies@gmail.com to remove it.',
     submit: 'Save My Name (Free)',
     thankYouTitle: 'Done! Name Saved, {{name}}.',
     thankYouBody:
@@ -263,7 +263,7 @@ export const en = {
     thankYouBenefits: [
       '₹0 fee — take full wages in Cash or UPI directly from the customer.',
       'People who join early get called first when work starts in Nashik.',
-      'Your number stays safe with Taskoo — email hello@taskoo.in anytime to delete it.',
+      'Your number stays safe with Taskoo — email taskootechnologies@gmail.com anytime to delete it.',
     ],
     done: 'Close',
     registerAnother: 'Add Another Person',

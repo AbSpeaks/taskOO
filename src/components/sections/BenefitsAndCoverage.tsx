@@ -149,7 +149,7 @@ export const BenefitsAndCoverage: React.FC<BenefitsAndCoverageProps> = ({ onOpen
 
               <div className="mt-5 flex flex-col gap-3 border-t border-taskoo-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <a
-                  href="mailto:hello@taskoo.in"
+                  href="mailto:taskootechnologies@gmail.com"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-taskoo-navy hover:text-taskoo-blue"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-taskoo-blue" />

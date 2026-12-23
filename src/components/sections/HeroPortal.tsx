@@ -212,7 +212,7 @@ export const HeroPortal: React.FC<HeroPortalProps> = ({ onOpenModal }) => {
                     {t('hero.helpContactLabel')}:
                   </span>
                   <a
-                    href="mailto:hello@taskoo.in"
+                    href="mailto:taskootechnologies@gmail.com"
                     className="mt-1 inline-flex items-center gap-1.5 font-semibold text-taskoo-navy hover:text-taskoo-blue"
                   >
                     <Mail className="h-3.5 w-3.5 shrink-0 text-taskoo-orange" />

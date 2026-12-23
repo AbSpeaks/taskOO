@@ -37,7 +37,7 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ onOpenLegal }) => 
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-                <a href="mailto:hello@taskoo.in" className="font-semibold text-white hover:underline">
+                <a href="mailto:taskootechnologies@gmail.com" className="font-semibold text-white hover:underline">
                   {t('footer.email')}
                 </a>
               </p>

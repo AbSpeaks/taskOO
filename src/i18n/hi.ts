@@ -62,7 +62,7 @@ export const hi = {
     helpCardDesc:
       'घर का कोई सदस्य, दोस्त या ठेकेदार 1 मिनट में आपका नाम और फ़ोन नंबर भर सकता है।',
     helpContactLabel: 'कोई सवाल हो तो?',
-    helpContactValue: 'hello@taskoo.in (शुरू होने पर फ़ोन नंबर देंगे)',
+    helpContactValue: 'taskootechnologies@gmail.com (शुरू होने पर फ़ोन नंबर देंगे)',
   },
   trades: {
     eyebrow: 'काम की लिस्ट',
@@ -178,7 +178,7 @@ export const hi = {
       },
       {
         title: 'मेरा नंबर कौन देखेगा?',
-        desc: 'सिर्फ़ Taskoo नाशिक टीम। नंबर बेचा नहीं जाता। हटाने के लिए hello@taskoo.in पर लिखें।',
+        desc: 'सिर्फ़ Taskoo नाशिक टीम। नंबर बेचा नहीं जाता। हटाने के लिए taskootechnologies@gmail.com पर लिखें।',
       },
       {
         title: 'क्या यह सरकारी योजना है?',
@@ -197,14 +197,14 @@ export const hi = {
       'कॉलेज रोड',
       'इंदिरा नगर',
     ],
-    contactCtaHint: 'मदद या नंबर हटाने के लिए: hello@taskoo.in',
+    contactCtaHint: 'मदद या नंबर हटाने के लिए: taskootechnologies@gmail.com',
   },
   footer: {
     positioning: 'Taskoo — नाशिक में शुरू होने वाली प्राइवेट स्थानीय सेवा (सरकारी योजना नहीं)।',
     location: 'नाशिक, महाराष्ट्र, भारत',
     contactTitle: 'सच्ची जानकारी',
     honestContact: 'काम शुरू होते ही हमारा फ़ोन, WhatsApp नंबर और नाशिक ऑफिस का पता यहाँ दिखेगा।',
-    email: 'hello@taskoo.in',
+    email: 'taskootechnologies@gmail.com',
     privacy: 'नंबर सुरक्षा',
     terms: 'आसान नियम',
     rights: 'सर्वाधिकार सुरक्षित।',
@@ -215,7 +215,7 @@ export const hi = {
     privacyBody: [
       'अभी आपका नाम और मोबाइल नंबर सिर्फ़ Taskoo नाशिक टीम के पास ही रहेगा।',
       'हम आपका नंबर स्पैम या फालतू कॉल करने वालों को बिल्कुल नहीं बेचते।',
-      'कभी भी अपना नंबर हटवाना हो तो hello@taskoo.in पर अपना नंबर भेजें — हम तुरंत हटा देंगे।',
+      'कभी भी अपना नंबर हटवाना हो तो taskootechnologies@gmail.com पर अपना नंबर भेजें — हम तुरंत हटा देंगे।',
     ],
     termsTitle: 'आसान नियम',
     termsBody: [
@@ -254,7 +254,7 @@ export const hi = {
       supplier: 'आपकी दुकान में क्या मिलता है?',
     },
     privacyHint:
-      '₹0 (मुफ़्त)। काम जल्द शुरू हो रहा है (काम की गारंटी नहीं)। फ़ोन करने के लिए हम आपका नाम लिख रहे हैं। नंबर सिर्फ़ Taskoo टीम देखेगी — हटाने के लिए hello@taskoo.in पर लिखें।',
+      '₹0 (मुफ़्त)। काम जल्द शुरू हो रहा है (काम की गारंटी नहीं)। फ़ोन करने के लिए हम आपका नाम लिख रहे हैं। नंबर सिर्फ़ Taskoo टीम देखेगी — हटाने के लिए taskootechnologies@gmail.com पर लिखें।',
     submit: 'मेरा नाम लिखें (मुफ़्त)',
     thankYouTitle: 'हो गया! नाम लिख लिया, {{name}}।',
     thankYouBody:
@@ -263,7 +263,7 @@ export const hi = {
     thankYouBenefits: [
       '₹0 फीस — मज़दूरी का पूरा पैसा सीधे ग्राहक से कैश या UPI में लें।',
       'अभी नाम लिखवाने वालों को नाशिक में काम शुरू होते ही सबसे पहले फ़ोन आएगा।',
-      'आपका नंबर Taskoo के पास सुरक्षित रहेगा — हटाने के लिए hello@taskoo.in पर ईमेल करें।',
+      'आपका नंबर Taskoo के पास सुरक्षित रहेगा — हटाने के लिए taskootechnologies@gmail.com पर ईमेल करें।',
     ],
     done: 'बंद करें',
     registerAnother: 'दूसरे का नाम लिखें',
